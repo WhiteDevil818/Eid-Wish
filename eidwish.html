@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Surprise ✨</title>
+
+<style>
+:root {
+    --primary: #064e4b;
+    --gold: #d4af37;
+    --bg: linear-gradient(135deg, #064e4b, #022c2b);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: white;
+    overflow: hidden;
+}
+
+/* Center Container */
+.container {
+    width: 90%;
+    max-width: 420px;
+    margin: auto;
+    text-align: center;
+    position: relative;
+    height: 100vh;
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    transition: all 0.6s ease;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.9);
+    pointer-events: none;
+}
+
+/* Input */
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 30px;
+    border: 2px solid var(--gold);
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+/* Button */
+.btn {
+    margin-top: 15px;
+    padding: 12px 35px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg, #d4af37, #f2d472);
+    color: #064e4b;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 30px 20px;
+}
+
+/* Moon Animation */
+.moon {
+    font-size: 90px;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: gold;
+    border-radius: 50%;
+    animation: sparkle 3s linear infinite;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: translateY(0); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-100px); }
+}
+
+h1 { color: #ffd700; }
+#visitorName { color: #ffd700; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Screen 1 -->
+    <div id="screen1" class="screen">
+        <h1>✨ Assalamu Alaikum ✨</h1>
+        <p>Enter your name</p>
+        <input type="text" id="nameInput" placeholder="Your Name">
+        <br>
+        <button class="btn" onclick="goToScreen2()">Continue</button>
+    </div>
+
+    <!-- Screen 2 -->
+    <div id="screen2" class="screen hidden">
+        <h2>Hey <span id="tempName"></span> 💫</h2>
+        <p>Tap the moon for a surprise</p>
+        <div class="moon" onclick="goToScreen3()">🌙</div>
+    </div>
+
+    <!-- Screen 3 (NEW Surprise Step) -->
+    <div id="screen3" class="screen hidden">
+        <div class="card">
+            <h2>🎁 A Special Message</h2>
+            <p>Something beautiful is waiting for you...</p>
+            <button class="btn" onclick="goToScreen4()">Reveal</button>
+        </div>
+    </div>
+
+    <!-- Final Screen -->
+    <div id="screen4" class="screen hidden">
+        <div class="card">
+            <h1>Eid Mubarak 🌙✨</h1>
+            <p>Dear <span id="visitorName"></span>,</p>
+            <p>
+                May this Eid bring happiness, peace, and endless blessings into your life.
+                May all your dreams come true 💖
+            </p>
+            <p><strong>— Awan Malik</strong></p>
+            <button class="btn" onclick="location.reload()">Replay</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Optional Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8a4c9f1d3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function goToScreen2() {
+    let name = document.getElementById('nameInput').value;
+    let finalName = name.trim() !== "" ? name : "Friend";
+
+    document.getElementById('tempName').innerText = finalName;
+    document.getElementById('visitorName').innerText = finalName;
+
+    switchScreen('screen1', 'screen2');
+
+    let music = document.getElementById("bgMusic");
+music.volume = 0.2;
+music.play().catch(() => {});
+// 🔥 IMPORTANT FIX
+    music.muted = false;
+    music.play();
+}
+
+function goToScreen3() {
+    switchScreen('screen2', 'screen3');
+}
+
+function goToScreen4() {
+    switchScreen('screen3', 'screen4');
+}
+
+/* Smooth screen switch */
+function switchScreen(hide, show) {
+    document.getElementById(hide).classList.add('hidden');
+    document.getElementById(show).classList.remove('hidden');
+}
+
+/* Create sparkles */
+for (let i = 0; i < 20; i++) {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
